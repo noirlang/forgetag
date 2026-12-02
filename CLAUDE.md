@@ -32,7 +32,6 @@ npx tauri build --config src-tauri/tauri.conf.json
 npm run ci:linux             # AppImage, DEB, RPM, Arch inside Debian 12 Docker
 npm run build:arch           # Arch package from an existing release binary
 npm run build:windows:msi
-scripts/release.sh           # after CI passes on main, publish HEAD as v<workspace version>
 ```
 
 There is no frontend test runner or JS linter. Library tests construct `Library::new(tempdir)`, so they never touch the developer's real `~/forgetag-library`. Keep it that way.
@@ -101,7 +100,7 @@ Do not use `xdg-open` on a folder directly. It follows the `inode/directory` def
 
 The version lives only in `[workspace.package]` in the root `Cargo.toml`. Tauri and the frontend read it from there through `getVersion()`.
 
-Every push to `main` publishes an unsigned `commit-<sha>` prerelease with commit-derived asset names. The updater in `apps/desktop/src/update.ts` uses the latest stable release and has its own expected asset names, so keep both sides in step.
+Every push to `main` publishes an unsigned `commit-<sha>` prerelease with commit-derived asset names. When the workspace version has no release yet and `docs/releases/v<version>.md` exists, the same run also publishes the stable `v<version>` release with the fixed asset names (`forgetag.AppImage`, `forgetag.deb`, ...). To release, bump the version and add the notes file. The updater in `apps/desktop/src/update.ts` uses the latest stable release and has its own expected asset names, so keep both sides in step.
 
 Linux packages are built in Debian 12 for glibc compatibility. `src-tauri/src/main.rs` sets WebKit and GDK environment variables at startup to work around Linux rendering issues.
 

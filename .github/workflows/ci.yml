@@ -24,6 +24,7 @@ jobs:
       release_title: ${{ steps.commit.outputs.release_title }}
       short_sha: ${{ steps.commit.outputs.short_sha }}
       tag: ${{ steps.commit.outputs.tag }}
+      version: ${{ steps.commit.outputs.version }}
     steps:
       - uses: actions/checkout@v6
       - id: commit
@@ -45,6 +46,8 @@ jobs:
           echo "release_title=${short_sha}" >> "$GITHUB_OUTPUT"
           echo "short_sha=${short_sha}" >> "$GITHUB_OUTPUT"
           echo "tag=commit-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
 
   quality:
     name: Tests and static checks
@@ -188,6 +191,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: docs/releases
       - name: Download packages
         uses: actions/download-artifact@v5
         with:
@@ -243,3 +249,35 @@ jobs:
               --notes-file release-notes.md \
               --prerelease
           fi
+      # A version without a release yet is published as the stable release,
+      # with the asset names the in-app updater looks for.
+      - name: Publish stable release for a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.metadata.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v${VERSION}"
+          notes="docs/releases/${tag}.md"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$tag already released"
+            exit 0
+          fi
+          if [[ ! -f "$notes" ]]; then
+            echo "No release notes at $notes, skipping stable release"
+            exit 0
+          fi
+          mkdir -p stable
+          cp release-assets/*-linux-x64.AppImage stable/forgetag.AppImage
+          cp release-assets/*-linux-x64.deb stable/forgetag.deb
+          cp release-assets/*-linux-x64.rpm stable/forgetag.rpm
+          cp release-assets/*-linux-x64.pkg.tar.zst stable/forgetag.pkg.tar.zst
+          cp release-assets/*-windows-x64.msi stable/forgetag.msi
+          (cd stable && sha256sum forgetag.* > SHA256SUMS.txt)
+          gh release create "$tag" stable/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "forgetag $tag" \
+            --notes-file "$notes" \
+            --latest
