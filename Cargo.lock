@@ -1053,7 +1053,7 @@ checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
 
 [[package]]
 name = "forgetag"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "forgetag-core",
  "forgetag-db",
@@ -1076,7 +1076,7 @@ dependencies = [
 
 [[package]]
 name = "forgetag-ai"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1085,7 +1085,7 @@ dependencies = [
 
 [[package]]
 name = "forgetag-code"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "forgetag-core",
  "serde",
@@ -1093,7 +1093,7 @@ dependencies = [
 
 [[package]]
 name = "forgetag-core"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "serde",
  "thiserror 1.0.69",
@@ -1102,7 +1102,7 @@ dependencies = [
 
 [[package]]
 name = "forgetag-db"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1117,7 +1117,7 @@ dependencies = [
 
 [[package]]
 name = "forgetag-indexer"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1134,7 +1134,7 @@ dependencies = [
 
 [[package]]
 name = "forgetag-ipc"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "forgetag-core",
  "serde",
@@ -1143,7 +1143,7 @@ dependencies = [
 
 [[package]]
 name = "forgetag-plugin"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "serde",
  "serde_json",
@@ -1151,7 +1151,7 @@ dependencies = [
 
 [[package]]
 name = "forgetag-search"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "anyhow",
  "forgetag-core",
