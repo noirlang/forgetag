@@ -1,5 +1,7 @@
 //! Filesystem indexing pipeline for forgetag.
 
+pub mod extract;
+
 use forgetag_core::{ItemId, JobId, LibraryId};
 use serde::{Deserialize, Serialize};
 

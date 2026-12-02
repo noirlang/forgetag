@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ARCH_OUT_DIR="${ARCH_OUT_DIR:-$ROOT_DIR/target/release/bundle/arch}"
 STAGE_DIR="$ARCH_OUT_DIR/pkg-root"
 PACKAGE_NAME="forgetag"
-VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT_DIR/src-tauri/Cargo.toml" | head -n1)"
+VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT_DIR/Cargo.toml" | head -n1)"
 
 if [[ -z "$VERSION" ]]; then
   echo "Cargo.toml version could not be detected" >&2
@@ -76,6 +76,10 @@ arch = x86_64
 license = AGPL-3.0-or-later
 depend = gtk3
 depend = webkit2gtk-4.1
+optdepend = tesseract: OCR for images and scanned PDFs
+optdepend = tesseract-data-tur: Turkish OCR
+optdepend = tesseract-data-eng: English OCR
+optdepend = poppler: PDF text and previews
 EOF
 
 mkdir -p "$ARCH_OUT_DIR"

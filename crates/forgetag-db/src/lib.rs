@@ -3,6 +3,10 @@
 //! SQLite is the first implementation target. Keep public traits generic enough
 //! to support PostgreSQL later.
 
+mod catalog;
+
+pub use catalog::{Catalog, IndexResult, ItemInput, ItemRow, SearchMatch, TagCount};
+
 use async_trait::async_trait;
 use forgetag_core::{Library, LibraryId, Result};
 

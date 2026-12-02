@@ -13,6 +13,7 @@ members = [
 resolver = "2"
 
 [workspace.package]
+version = "0.0.2"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/noirlang/forgetag"
@@ -29,6 +30,8 @@ thiserror = "1"
 tokio = { version = "1", features = ["full"] }
 tracing = "0.1"
 uuid = { version = "1", features = ["serde", "v7"] }
+zip = { version = "8.6.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+tempfile = "3"
 
 forgetag-core = { path = "crates/forgetag-core" }
 forgetag-db = { path = "crates/forgetag-db" }

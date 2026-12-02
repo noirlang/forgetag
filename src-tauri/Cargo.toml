@@ -1,6 +1,6 @@
 [package]
 name = "forgetag"
-version = "0.0.2"
+version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -16,11 +16,22 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 forgetag-core.workspace = true
-forgetag-ipc.workspace = true
+forgetag-db.workspace = true
+forgetag-indexer.workspace = true
+forgetag-search.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tauri = { version = "2", features = ["image-png"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
 tracing.workspace = true
-zip = { version = "8.6.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+trash = "5"
+uuid.workspace = true
+zip.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+url = "2"
+zbus = "5"
+
+[dev-dependencies]
+tempfile.workspace = true
