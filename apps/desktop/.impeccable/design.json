@@ -1,0 +1,715 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T21:06:17+00:00",
+  "title": "Design System: forgetag",
+  "extensions": {
+    "dependency": {
+      "package": "@noirlang/components",
+      "version": "0.1.1",
+      "rules": "node_modules/@noirlang/components/SKILL.md (repository root)",
+      "tokens": "@noirlang/components/styles.css"
+    },
+    "colorMeta": {
+      "night-bg": {
+        "role": "neutral",
+        "displayName": "Desk (Night)",
+        "canonical": "var(--nc-bg)",
+        "tonalRamp": [
+          "#0a0b10",
+          "#242531",
+          "#434451",
+          "#636572",
+          "#868896",
+          "#abadba",
+          "#cfd0d8",
+          "#eeeef1"
+        ]
+      },
+      "night-sunk": {
+        "role": "neutral",
+        "displayName": "Well (Night)",
+        "canonical": "var(--nc-sunk)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#25262e",
+          "#43444e",
+          "#646570",
+          "#878893",
+          "#acadb7",
+          "#d0d0d6",
+          "#eeeef0"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Inspector Sheet (Night)",
+        "canonical": "var(--nc-surface)",
+        "tonalRamp": [
+          "#0a0b12",
+          "#232534",
+          "#414454",
+          "#626577",
+          "#85889b",
+          "#aaadbe",
+          "#ced0db",
+          "#edeef2"
+        ]
+      },
+      "night-raised": {
+        "role": "neutral",
+        "displayName": "Raised (Night)",
+        "canonical": "var(--nc-raised)",
+        "tonalRamp": [
+          "#090b13",
+          "#212537",
+          "#3f4458",
+          "#60657b",
+          "#82889f",
+          "#a8adc3",
+          "#cdd0dd",
+          "#edeef3"
+        ]
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Hairline (Night)",
+        "canonical": "var(--nc-line)",
+        "tonalRamp": [
+          "#090a15",
+          "#21243b",
+          "#3f435c",
+          "#5f647f",
+          "#8287a4",
+          "#a7acc7",
+          "#cdd0e0",
+          "#edeef4"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Muted (Night)",
+        "canonical": "var(--nc-muted)",
+        "tonalRamp": [
+          "#080a17",
+          "#1f2440",
+          "#3c4362",
+          "#5c6486",
+          "#7f87ab",
+          "#a4acce",
+          "#cbd0e4",
+          "#eceef5"
+        ]
+      },
+      "night-dim": {
+        "role": "neutral",
+        "displayName": "Dim Text (Night)",
+        "canonical": "var(--nc-dim)",
+        "tonalRamp": [
+          "#07091a",
+          "#1e2345",
+          "#3b4268",
+          "#5b638c",
+          "#7d86b1",
+          "#a3acd4",
+          "#cad0e7",
+          "#eceef7"
+        ]
+      },
+      "night-fg": {
+        "role": "neutral",
+        "displayName": "Running Text (Night)",
+        "canonical": "var(--nc-fg)",
+        "tonalRamp": [
+          "#080a17",
+          "#1f2440",
+          "#3d4362",
+          "#5d6485",
+          "#8087aa",
+          "#a5accd",
+          "#ccd0e3",
+          "#eceef5"
+        ]
+      },
+      "night-bright": {
+        "role": "neutral",
+        "displayName": "Bright Text (Night)",
+        "canonical": "var(--nc-bright)",
+        "tonalRamp": [
+          "#070a19",
+          "#1e2343",
+          "#3b4266",
+          "#5b6489",
+          "#7e87af",
+          "#a3acd1",
+          "#cbd0e6",
+          "#eceef6"
+        ]
+      },
+      "night-accent": {
+        "role": "primary",
+        "displayName": "Signal Green (Night)",
+        "canonical": "var(--nc-accent)",
+        "tonalRamp": [
+          "#021000",
+          "#0b3000",
+          "#2a5200",
+          "#4a7500",
+          "#6c9934",
+          "#93be66",
+          "#c2dbab",
+          "#e9f2e1"
+        ]
+      },
+      "night-on-accent": {
+        "role": "primary",
+        "displayName": "Ink on Signal (Night)",
+        "canonical": "var(--nc-on-accent)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#25262e",
+          "#43444e",
+          "#646570",
+          "#878893",
+          "#acadb7",
+          "#d0d0d6",
+          "#eeeef0"
+        ]
+      },
+      "night-selected": {
+        "role": "primary",
+        "displayName": "Selection Wash (Night)",
+        "canonical": "color-mix(in oklab, var(--nc-accent) 15%, var(--nc-bg))",
+        "tonalRamp": [
+          "#090c0c",
+          "#212828",
+          "#3f4747",
+          "#606868",
+          "#838b8b",
+          "#a8b0b0",
+          "#cdd2d2",
+          "#edefef"
+        ]
+      },
+      "night-focus": {
+        "role": "status",
+        "displayName": "Keyboard Focus (Night)",
+        "canonical": "var(--nc-focus)",
+        "tonalRamp": [
+          "#000d1f",
+          "#002a50",
+          "#004c75",
+          "#0e6e9a",
+          "#3f93c0",
+          "#70b8e2",
+          "#b1d7ef",
+          "#e3f1fa"
+        ]
+      },
+      "night-yellow": {
+        "role": "status",
+        "displayName": "Caution Yellow (Night)",
+        "canonical": "var(--nc-yellow)",
+        "tonalRamp": [
+          "#180600",
+          "#421a00",
+          "#653a00",
+          "#895c05",
+          "#ae7f37",
+          "#d1a667",
+          "#e6cdab",
+          "#f6ede1"
+        ]
+      },
+      "night-red": {
+        "role": "status",
+        "displayName": "Danger Red (Night)",
+        "canonical": "var(--nc-red)",
+        "tonalRamp": [
+          "#240004",
+          "#5b0014",
+          "#840031",
+          "#ad3250",
+          "#d65972",
+          "#f98599",
+          "#ffbcc5",
+          "#ffe7ea"
+        ]
+      },
+      "paper-bg": {
+        "role": "neutral",
+        "displayName": "Desk (Paper)",
+        "canonical": "var(--nc-bg)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#29261e",
+          "#48453b",
+          "#69665c",
+          "#8c897e",
+          "#b1aea4",
+          "#d2d1cb",
+          "#efeeec"
+        ]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Well (Paper)",
+        "canonical": "var(--nc-sunk)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#28271f",
+          "#47453c",
+          "#68665d",
+          "#8b897f",
+          "#b0aea5",
+          "#d2d1cc",
+          "#efeeec"
+        ]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Inspector Sheet (Paper)",
+        "canonical": "var(--nc-surface)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#29261e",
+          "#48453b",
+          "#69665c",
+          "#8c897e",
+          "#b1aea4",
+          "#d2d1cb",
+          "#efeeec"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised (Paper)",
+        "canonical": "var(--nc-raised)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#28271f",
+          "#47453c",
+          "#68665d",
+          "#8b897f",
+          "#b0aea5",
+          "#d2d1cc",
+          "#efeeec"
+        ]
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Hairline (Paper)",
+        "canonical": "var(--nc-line)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#28271f",
+          "#47453d",
+          "#68665d",
+          "#8b8980",
+          "#b0aea5",
+          "#d2d1cc",
+          "#efeeed"
+        ]
+      },
+      "paper-muted": {
+        "role": "neutral",
+        "displayName": "Muted (Paper)",
+        "canonical": "var(--nc-muted)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#28271f",
+          "#46453d",
+          "#67665e",
+          "#8b8a80",
+          "#afaea6",
+          "#d2d1cc",
+          "#efeeed"
+        ]
+      },
+      "paper-dim": {
+        "role": "neutral",
+        "displayName": "Dim Text (Paper)",
+        "canonical": "var(--nc-dim)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272622",
+          "#464540",
+          "#676661",
+          "#8a8984",
+          "#afaea9",
+          "#d1d1ce",
+          "#efeeed"
+        ]
+      },
+      "paper-fg": {
+        "role": "neutral",
+        "displayName": "Running Text (Paper)",
+        "canonical": "var(--nc-fg)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#272625",
+          "#464544",
+          "#676665",
+          "#8a8988",
+          "#afaeac",
+          "#d1d1d0",
+          "#eeeeee"
+        ]
+      },
+      "paper-bright": {
+        "role": "neutral",
+        "displayName": "Bright Text (Paper)",
+        "canonical": "var(--nc-bright)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#272626",
+          "#464545",
+          "#676666",
+          "#8a8989",
+          "#afadad",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "paper-accent": {
+        "role": "primary",
+        "displayName": "Signal Green (Paper)",
+        "canonical": "var(--nc-accent)",
+        "tonalRamp": [
+          "#080e00",
+          "#1f2d00",
+          "#3c4d00",
+          "#5c6f17",
+          "#7e9440",
+          "#a3b86e",
+          "#cbd7ae",
+          "#ecf1e2"
+        ]
+      },
+      "paper-on-accent": {
+        "role": "primary",
+        "displayName": "Ink on Signal (Paper)",
+        "canonical": "var(--nc-on-accent)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#29261e",
+          "#48453b",
+          "#69665c",
+          "#8c897e",
+          "#b1aea4",
+          "#d2d1cb",
+          "#efeeec"
+        ]
+      },
+      "paper-selected": {
+        "role": "primary",
+        "displayName": "Selection Wash (Paper)",
+        "canonical": "color-mix(in oklab, var(--nc-accent) 15%, var(--nc-bg))",
+        "tonalRamp": [
+          "#0c0c05",
+          "#272817",
+          "#464634",
+          "#676854",
+          "#8a8b77",
+          "#afb09d",
+          "#d1d2c7",
+          "#eeefeb"
+        ]
+      },
+      "paper-focus": {
+        "role": "status",
+        "displayName": "Keyboard Focus (Paper)",
+        "canonical": "var(--nc-focus)",
+        "tonalRamp": [
+          "#00110e",
+          "#00322d",
+          "#00534d",
+          "#0d766e",
+          "#409a92",
+          "#71beb6",
+          "#b2dbd5",
+          "#e4f2f0"
+        ]
+      },
+      "paper-yellow": {
+        "role": "status",
+        "displayName": "Caution Yellow (Paper)",
+        "canonical": "var(--nc-yellow)",
+        "tonalRamp": [
+          "#180700",
+          "#411c00",
+          "#633c00",
+          "#875e00",
+          "#ac8200",
+          "#cfa84f",
+          "#e4cfa0",
+          "#f5eedd"
+        ]
+      },
+      "paper-red": {
+        "role": "status",
+        "displayName": "Danger Red (Paper)",
+        "canonical": "var(--nc-red)",
+        "tonalRamp": [
+          "#260000",
+          "#5e0000",
+          "#880002",
+          "#b1322b",
+          "#db594e",
+          "#fe8678",
+          "#ffbdb3",
+          "#ffe8e4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "about-title": {
+        "displayName": "About Title",
+        "purpose": "Product name in Settings."
+      },
+      "inspector-title": {
+        "displayName": "Inspector Title",
+        "purpose": "Selected item, up to three balanced lines."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Lowercase forgetag wordmark in the toolbar."
+      },
+      "results-title": {
+        "displayName": "Results Title",
+        "purpose": "Live item count heading the list."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base interface text, search input, rail items, and notes."
+      },
+      "item-title": {
+        "displayName": "Item Title",
+        "purpose": "Result titles in the list."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Inspector sections and settings groups."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Recognized and extracted document text."
+      },
+      "rail-label": {
+        "displayName": "Rail Label",
+        "purpose": "Sentence-case rail group labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Tags, snippets, and supporting notes."
+      },
+      "mono-text": {
+        "displayName": "Mono Text",
+        "purpose": "Raw file text and archive listings."
+      },
+      "mono-data": {
+        "displayName": "Mono Data",
+        "purpose": "Paths, list dates and sizes, counts, and transfer amounts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-night",
+        "value": "0 18px 40px -18px #000000bf",
+        "purpose": "Library --nc-glass-shadow in the night theme; floating glass only."
+      },
+      {
+        "name": "glass-paper",
+        "value": "0 18px 40px -20px #100f0f59",
+        "purpose": "Library --nc-glass-shadow in the paper theme; floating glass only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Library --nc-ease-out; search field border transition."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(.34, 1.4, .64, 1)",
+        "purpose": "Library --nc-ease-spring; button press response."
+      },
+      {
+        "name": "row-hover",
+        "value": "100ms",
+        "purpose": "Result row background."
+      },
+      {
+        "name": "rail-hover",
+        "value": "120ms",
+        "purpose": "Rail item background."
+      },
+      {
+        "name": "search-focus",
+        "value": "160ms",
+        "purpose": "Search field border and background."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-panes",
+        "value": "1240px"
+      },
+      {
+        "name": "inspector-sheet",
+        "value": "900px"
+      },
+      {
+        "name": "rail-sheet",
+        "value": "760px"
+      }
+    ],
+    "renderers": [
+      {
+        "name": "WebView2 (Windows)",
+        "glass": "SVG refraction where the library enables it, over the blur material."
+      },
+      {
+        "name": "WebKitGTK (Linux)",
+        "glass": "Library blur and saturation fallback; no refraction."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action in a region, such as Add or Show in folder.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/></svg>Show in folder</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--nc-r-md); background: var(--nc-accent); color: var(--nc-on-accent); font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 560; cursor: pointer; transition: filter .15s, transform .3s var(--nc-ease-spring); } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:focus-visible { outline: 2px solid var(--nc-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Low-emphasis actions such as Clear filters and Cancel.",
+      "html": "<button class=\"ds-btn-quiet\">Clear filters</button>",
+      "css": ".ds-btn-quiet { height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--nc-r-md); background: transparent; color: var(--nc-dim); font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 560; cursor: pointer; transition: background-color .15s, color .15s; } .ds-btn-quiet:hover { background: var(--nc-raised); color: var(--nc-bright); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--nc-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "The central toolbar search well with a green focus state.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" aria-label=\"Search library\" placeholder=\"Search names, tags, notes, and file contents\"></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 8px; width: min(640px, 100%); height: 40px; padding: 0 7px 0 12px; border: 1px solid color-mix(in oklab, var(--nc-bright) 12%, transparent); border-radius: var(--nc-r-md); background: var(--nc-sunk); color: var(--nc-dim); transition: border-color .16s var(--nc-ease-out); } .ds-search:focus-within { border-color: var(--nc-accent); color: var(--nc-accent); } .ds-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--nc-bright); font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; font-size: 14px; } .ds-search input::placeholder { color: var(--nc-dim); opacity: 1; }"
+    },
+    {
+      "name": "Glass Toolbar",
+      "kind": "nav",
+      "refersTo": "glass-toolbar",
+      "description": "The one persistent glass surface, shown here with its blur fallback.",
+      "html": "<header class=\"ds-toolbar\"><strong>forgetag</strong><span class=\"ds-toolbar-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg>Search library</span><button aria-label=\"Add\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button></header>",
+      "css": ".ds-toolbar { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 7px 8px 7px 12px; border: 1px solid var(--nc-glass-border); border-radius: var(--nc-r-xl); background: var(--nc-glass-bg); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: inset 0 1px 0 var(--nc-glass-hi), inset 0 -14px 24px -18px var(--nc-glass-edge), var(--nc-glass-shadow); color: var(--nc-bright); font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; } .ds-toolbar strong { font-size: 16px; font-weight: 680; letter-spacing: -.01em; } .ds-toolbar-search { display: flex; flex: 1; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: var(--nc-r-md); background: var(--nc-sunk); color: var(--nc-dim); } .ds-toolbar button { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--nc-r-sm); background: var(--nc-accent); color: var(--nc-on-accent); cursor: pointer; } .ds-toolbar button:hover { filter: brightness(1.08); } .ds-toolbar button:focus-visible { outline: 2px solid var(--nc-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Rail Item",
+      "kind": "nav",
+      "refersTo": "rail-item",
+      "description": "A kind or tag filter with a mono count and a green active state.",
+      "html": "<div class=\"ds-rail\"><button class=\"ds-rail-item\" aria-pressed=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/></svg><span>Active tag</span><small>4</small></button><button class=\"ds-rail-item\" aria-pressed=\"false\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/></svg><span>Resting tag</span><small>2</small></button></div>",
+      "css": ".ds-rail { display: grid; gap: 1px; width: 204px; } .ds-rail-item { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 9px; align-items: center; width: 100%; min-height: 34px; padding: 0 9px; border: 0; border-radius: var(--nc-r-sm); background: transparent; color: var(--nc-fg); font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; font-size: 14px; text-align: left; cursor: pointer; transition: background-color .12s; } .ds-rail-item small { font-family: var(--nc-font-mono); font-size: 11px; font-variant-numeric: tabular-nums; } .ds-rail-item:hover { background: color-mix(in oklab, var(--nc-bright) 6%, transparent); } .ds-rail-item:focus-visible { outline: 2px solid var(--nc-focus); outline-offset: -2px; } .ds-rail-item[aria-pressed=true] { background: color-mix(in oklab, var(--nc-accent) 17%, transparent); color: var(--nc-bright); font-weight: 600; } .ds-rail-item[aria-pressed=true] svg, .ds-rail-item[aria-pressed=true] small { color: var(--nc-accent); }"
+    },
+    {
+      "name": "Result Row",
+      "kind": "custom",
+      "refersTo": "result-row-selected",
+      "description": "A selected result with neutral kind tile, solid match mark, and mono metadata.",
+      "html": "<div class=\"ds-row\" role=\"option\" aria-selected=\"true\" tabindex=\"0\"><span class=\"ds-tile\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/></svg></span><span class=\"ds-main\"><strong><mark class=\"ds-mark\">Match</mark> in title</strong><em>tag, tag</em></span><span class=\"ds-meta\"><time>Date</time><small>Size</small></span></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 11px; align-items: center; min-height: 54px; padding: 7px 10px 7px 8px; border-radius: var(--nc-r-md); font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; transition: background-color .1s; } .ds-row:hover { background: color-mix(in oklab, var(--nc-bright) 6%, transparent); } .ds-row[aria-selected=true] { background: color-mix(in oklab, var(--nc-accent) 15%, var(--nc-bg)); } .ds-row:focus-visible { outline: 2px solid var(--nc-focus); outline-offset: -2px; } .ds-tile { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--nc-r-sm); background: color-mix(in oklab, var(--nc-bright) 8%, transparent); color: var(--nc-fg); } .ds-main { display: grid; gap: 1px; min-width: 0; } .ds-main strong { color: var(--nc-bright); font-size: 14px; font-weight: 600; } .ds-main em { color: var(--nc-fg); font-size: 12px; font-style: normal; } .ds-meta { display: grid; gap: 1px; justify-items: end; color: var(--nc-fg); font-family: var(--nc-font-mono); font-size: 11px; font-variant-numeric: tabular-nums; } .ds-meta small { font-size: 11px; } .ds-mark { padding: 0 1px; border-radius: 3px; background: var(--nc-accent); color: var(--nc-on-accent); }"
+    },
+    {
+      "name": "Match Mark",
+      "kind": "custom",
+      "refersTo": "match-mark",
+      "description": "The solid proof of why a result matched.",
+      "html": "<p class=\"ds-proof\"><mark class=\"ds-mark\">IŞIK</mark> matched from isik</p>",
+      "css": ".ds-proof { margin: 0; color: var(--nc-fg); font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; font-size: 13px; line-height: 1.5; } .ds-mark { padding: 0 1px; border-radius: 3px; background: var(--nc-accent); color: var(--nc-on-accent); }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "An active tag filter in the results header.",
+      "html": "<span class=\"ds-chip\">tag<button aria-label=\"Remove tag filter\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button></span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 1px; height: 26px; padding-left: 9px; border-radius: 999px; background: color-mix(in oklab, var(--nc-accent) 17%, transparent); color: var(--nc-bright); font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; font-size: 12px; } .ds-chip button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: var(--nc-r-sm); background: transparent; color: var(--nc-dim); cursor: pointer; } .ds-chip button:hover { background: var(--nc-raised); color: var(--nc-bright); } .ds-chip button:focus-visible { outline: 2px solid var(--nc-focus); outline-offset: -2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Finding Desk",
+    "overview": "forgetag is a desk for finding one thing and proving it is the right thing. The eye moves across three working surfaces: filters on the left, results in the widest column, and evidence on the right. When a search runs, the matched word lights up in the title, tags, snippet, notes, recognized text, raw file text, and original path, so the reason for each result is visible before the user opens anything.\n\nThe visual world is the `@noirlang/components` night and paper palettes, used densely and quietly. That package (0.1.1 at this writing) is the authority for tokens, component anatomy, glass behavior, and motion; its rules live in `node_modules/@noirlang/components/SKILL.md` at the repository root. This document records what forgetag decides on top of it and does not redefine the library. Hex values in the frontmatter are resolved snapshots of its `--nc-*` tokens. When they disagree with the installed package, the package wins.\n\nThe structure refuses the file-manager icon grid and the dashboard of cards. Panes are opaque and continuous, separated by tone and a hairline. A single glass toolbar floats above them.",
+    "keyCharacteristics": [
+      "One persistent glass toolbar over three opaque panes.",
+      "A filter rail, a result list as the widest column, and an inspector.",
+      "Solid accent marks that show why each item matched.",
+      "Green carries state and action; kind tiles and tag pills stay neutral.",
+      "Bricolage Grotesque for interface and recognized text; JetBrains Mono for paths, measurements, and raw file text.",
+      "Turkish and English copy, with theme and language following the system by default."
+    ],
+    "rules": [
+      {
+        "name": "The Earned Green Rule",
+        "body": "Green means selected, matched, active, or primary. A resting kind tile, tag pill, row, or icon never carries it. The build's transfer progress fill, update-available note, and drop-target icon also use the accent; they are recorded exceptions, not precedents.",
+        "section": "colors"
+      },
+      {
+        "name": "The Solid Proof Rule",
+        "body": "A search match is a solid accent block with on-accent text, never a tint, underline, or colored word. It must read as evidence at 11px inside any surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Inventory Rule",
+        "body": "Kind tiles use the bright token at 8% alpha and tags use the library's default dim pill. File types and tags are never color-coded.",
+        "section": "colors"
+      },
+      {
+        "name": "The Machine Truth Rule",
+        "body": "JetBrains Mono is only for paths, measurements, and raw file text, plus the key caps the library draws. Titles, labels, notes, and recognized text stay in Bricolage. The inspector's date and size rows currently render in Bricolage; new measurement surfaces follow this rule rather than that exception.",
+        "section": "typography"
+      },
+      {
+        "name": "The Recognized Is Read Rule",
+        "body": "OCR and extracted document text use the Reading style even inside a raw-text well, because the user reads them as language rather than as source.",
+        "section": "typography"
+      },
+      {
+        "name": "The Search Stays Rule",
+        "body": "At every breakpoint the search field and the result list stay in the main layout. Filters and the inspector are what yield.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Pane of Glass Rule",
+        "body": "Only one glass surface persists in the layout: the toolbar. Content containers, panes, rows, and wells stay opaque, and glass never nests inside glass.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Fallback Is the Design Rule",
+        "body": "Every glass surface must stay legible with blur alone, because that is what Linux users see. Refraction is an enhancement and never carries meaning.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take colors, radii, easing, and component anatomy from `@noirlang/components`, and follow its SKILL.md.",
+      "Do run new visible strings through both the Turkish and English dictionaries, including library labels such as close, cancel, placeholder, and empty text.",
+      "Do highlight matches with the shared Turkish-aware highlight so `isik` marks `IŞIK` in its original spelling.",
+      "Do verify glass on both WebKitGTK and WebView2, with the blur fallback treated as the baseline.",
+      "Do keep theme and language on the system setting until the user chooses otherwise.",
+      "Do write `forgetag` in lowercase."
+    ],
+    "donts": [
+      "Don't turn the library into a file-manager icon grid or a dashboard of cards.",
+      "Don't add a second persistent glass surface, make a pane glass, or nest glass inside glass.",
+      "Don't use green to decorate a resting tile, tag, row, or icon.",
+      "Don't color-code file kinds or tags.",
+      "Don't use JetBrains Mono for titles, labels, notes, or recognized text.",
+      "Don't make refraction carry information or assume it exists on Linux.",
+      "Don't redefine `--nc-*` values or copy library component styles into the app layer."
+    ]
+  }
+}
