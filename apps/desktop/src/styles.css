@@ -25,9 +25,8 @@ body,
 html {
   background: var(--nc-bg);
   color: var(--nc-fg);
-  font-family: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--nc-font-sans);
   font-size: 14px;
-  font-variation-settings: "opsz" 14;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
@@ -136,7 +135,7 @@ mark {
   align-items: center;
   color: var(--nc-bright);
   font-size: 16px;
-  font-variation-settings: "opsz" 28, "wdth" 88;
+  font-family: var(--nc-font-display);
   font-weight: 680;
   letter-spacing: -0.01em;
 }
@@ -367,7 +366,7 @@ mark {
   margin-right: 6px;
   color: var(--nc-bright);
   font-size: 15px;
-  font-variation-settings: "opsz" 24, "wdth" 92;
+  font-family: var(--nc-font-display);
   font-weight: 660;
 }
 
@@ -564,7 +563,7 @@ mark {
   overflow: hidden;
   color: var(--nc-bright);
   font-size: 18px;
-  font-variation-settings: "opsz" 32, "wdth" 90;
+  font-family: var(--nc-font-display);
   font-weight: 680;
   letter-spacing: -0.012em;
   line-height: 1.2;
@@ -796,7 +795,7 @@ details.inspector-section[open] summary {
   margin-top: 6px;
   color: var(--nc-bright);
   font-size: 19px;
-  font-variation-settings: "opsz" 32, "wdth" 90;
+  font-family: var(--nc-font-display);
   font-weight: 680;
 }
 
@@ -978,7 +977,7 @@ details.inspector-section[open] summary {
 .about h3 {
   color: var(--nc-bright);
   font-size: 20px;
-  font-variation-settings: "opsz" 40, "wdth" 88;
+  font-family: var(--nc-font-display);
   font-weight: 700;
   letter-spacing: -0.015em;
 }
