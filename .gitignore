@@ -1,9 +1,4 @@
 target/
-node_modules/
-dist/
-.vite/
-.nuxt/
-.output/
 website/
 .DS_Store
 *.log
@@ -15,4 +10,3 @@ website/
 .env.*
 !.env.example
 .forgetag/cache/
-src-tauri/gen/

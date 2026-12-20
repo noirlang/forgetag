@@ -1,5 +1,6 @@
 [workspace]
 members = [
+  ".",
   "crates/forgetag-core",
   "crates/forgetag-db",
   "crates/forgetag-indexer",
@@ -8,12 +9,11 @@ members = [
   "crates/forgetag-ai",
   "crates/forgetag-plugin",
   "crates/forgetag-ipc",
-  "src-tauri",
 ]
 resolver = "2"
 
 [workspace.package]
-version = "0.0.4"
+version = "0.0.5"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/noirlang/forgetag"
@@ -41,3 +41,57 @@ forgetag-code = { path = "crates/forgetag-code" }
 forgetag-ai = { path = "crates/forgetag-ai" }
 forgetag-plugin = { path = "crates/forgetag-plugin" }
 forgetag-ipc = { path = "crates/forgetag-ipc" }
+
+[package]
+name = "forgetag"
+description = "Local-first file library with full-text search and OCR"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[lib]
+name = "forgetag"
+path = "src/lib.rs"
+
+[[bin]]
+name = "forgetag"
+path = "src/main.rs"
+
+[dependencies]
+forgetag-core.workspace = true
+forgetag-db.workspace = true
+forgetag-indexer.workspace = true
+forgetag-search.workspace = true
+gpui = "0.3.0"
+gpui_platform = { version = "0.3.0", features = ["wayland", "x11"] }
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+native-tls = "0.2"
+rust-embed = "8"
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+trash = "5"
+uuid.workspace = true
+zip.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+url = "2"
+zbus = "5"
+
+[dev-dependencies]
+gpui = { version = "0.3.0", features = ["test-support"] }
+tempfile.workspace = true
+
+# Keep GPUI, wgpu, taffy, and harfrust fast even in debug builds
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

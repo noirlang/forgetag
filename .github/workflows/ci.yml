@@ -1,9 +1,11 @@
-name: Build and release commit
+name: Build and release
 
 on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
   pull_request:
     branches:
       - main
@@ -12,12 +14,9 @@ on:
 permissions:
   contents: read
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
   metadata:
-    name: Commit metadata
+    name: Release metadata
     runs-on: ubuntu-24.04
     outputs:
       asset_suffix: ${{ steps.commit.outputs.asset_suffix }}
@@ -26,7 +25,7 @@ jobs:
       tag: ${{ steps.commit.outputs.tag }}
       version: ${{ steps.commit.outputs.version }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
       - id: commit
         shell: bash
         run: |
@@ -50,234 +49,111 @@ jobs:
           echo "version=${version}" >> "$GITHUB_OUTPUT"
 
   quality:
-    name: Tests and static checks
+    name: Format, Clippy and tests
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
-      - name: Install system dependencies
+      - uses: actions/checkout@v4
+      - name: Install Linux GPUI dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential \
+            pkg-config \
+            libssl-dev \
+            libfontconfig1-dev \
+            libfreetype-dev \
+            libxkbcommon-dev \
+            libxkbcommon-x11-dev \
+            libwayland-dev \
+            libxcb1-dev \
+            libx11-dev \
+            libx11-xcb-dev \
+            libvulkan-dev \
+            libasound2-dev
       - name: Install Rust
         run: |
-          rustup toolchain install stable --profile minimal --component rustfmt
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
           rustup default stable
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: "npm"
-      - name: Install dependencies
-        run: npm ci
       - name: Check formatting
         run: cargo fmt --all -- --check
-      - name: TypeScript check
-        run: npm run build
-      - name: Run Rust tests
-        run: cargo test --locked
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Run workspace & GPUI tests
+        run: cargo test --workspace --locked
 
-  linux-packages:
-    name: AppImage, DEB, RPM and Arch
+  linux-build:
+    name: Linux GPUI release
     needs:
       - metadata
       - quality
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
-      - name: Build in Debian 12
-        shell: bash
+      - uses: actions/checkout@v4
+      - name: Install Linux GPUI dependencies
         run: |
-          docker run --rm \
-            -e HOST_UID="$(id -u)" \
-            -e HOST_GID="$(id -g)" \
-            -v "$GITHUB_WORKSPACE:/work" \
-            -w /work \
-            debian:12-slim \
-            bash ./scripts/ci-build-linux.sh
-      - name: Name Linux assets from commit
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential \
+            pkg-config \
+            libssl-dev \
+            libfontconfig1-dev \
+            libfreetype-dev \
+            libxkbcommon-dev \
+            libxkbcommon-x11-dev \
+            libwayland-dev \
+            libxcb1-dev \
+            libx11-dev \
+            libx11-xcb-dev \
+            libvulkan-dev \
+            libasound2-dev
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - name: Build release binary
+        run: cargo build --release --locked
+      - name: Package Linux archive
         env:
           ASSET_SUFFIX: ${{ needs.metadata.outputs.asset_suffix }}
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p release-assets
-          # AppImage
-          appimage=$(find target/release/bundle/appimage -maxdepth 1 -name "*.AppImage" ! -name "*.tauri" | head -n 1)
-          if [[ -n "$appimage" ]]; then
-            cp "$appimage" "release-assets/forgetag-${ASSET_SUFFIX}-linux-x64.AppImage"
-          fi
-          # DEB
-          deb=$(find target/release/bundle/deb -maxdepth 1 -name "*.deb" | head -n 1)
-          if [[ -n "$deb" ]]; then
-            cp "$deb" "release-assets/forgetag-${ASSET_SUFFIX}-linux-x64.deb"
-          fi
-          # RPM
-          rpm=$(find target/release/bundle/rpm -maxdepth 1 -name "*.rpm" | head -n 1)
-          if [[ -n "$rpm" ]]; then
-            cp "$rpm" "release-assets/forgetag-${ASSET_SUFFIX}-linux-x64.rpm"
-          fi
-          # Arch Linux
-          arch=$(find target/release/bundle/arch -maxdepth 1 -name "*.pkg.tar.zst" | head -n 1)
-          if [[ -n "$arch" ]]; then
-            cp "$arch" "release-assets/forgetag-${ASSET_SUFFIX}-linux-x64.pkg.tar.zst"
-          fi
-          ls -la release-assets/
-      - name: Upload Linux packages
-        uses: actions/upload-artifact@v7
+          tar -czf "release-assets/forgetag-${ASSET_SUFFIX}-linux-x64.tar.gz" -C target/release forgetag
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: linux-packages-${{ needs.metadata.outputs.short_sha }}
+          name: linux-release-${{ needs.metadata.outputs.short_sha }}
           path: release-assets/*
           if-no-files-found: error
           retention-days: 30
 
-  windows-msi:
-    name: Windows MSI
+  windows-build:
+    name: Windows GPUI release
     needs:
       - metadata
       - quality
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
       - name: Install Rust
         shell: pwsh
         run: |
           rustup toolchain install stable --profile minimal
           rustup default stable
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: "npm"
-      - name: Install dependencies
-        run: npm ci
-      - name: Install WiX Toolset
-        shell: pwsh
-        run: |
-          $Archive = Join-Path $env:RUNNER_TEMP "wix314-binaries.zip"
-          $WixDir = Join-Path $env:RUNNER_TEMP "wix314"
-          Invoke-WebRequest `
-            -Uri "https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip" `
-            -OutFile $Archive
-          Expand-Archive $Archive -DestinationPath $WixDir -Force
-          $WixDir | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-      - name: Build MSI
-        run: npx tauri build --config src-tauri/tauri.conf.json --bundles msi
-      - name: Name Windows asset from commit
+      - name: Build release binary
+        run: cargo build --release --locked
+      - name: Package Windows archive
         env:
           ASSET_SUFFIX: ${{ needs.metadata.outputs.asset_suffix }}
         shell: pwsh
         run: |
           New-Item release-assets -ItemType Directory -Force | Out-Null
-          $msi = Get-ChildItem target/release/bundle/msi/*.msi | Select-Object -First 1
-          if ($msi) {
-            Copy-Item $msi.FullName "release-assets\forgetag-$env:ASSET_SUFFIX-windows-x64.msi"
-          }
-      - name: Upload Windows MSI
-        uses: actions/upload-artifact@v7
+          Compress-Archive -Path target/release/forgetag.exe -DestinationPath "release-assets/forgetag-$env:ASSET_SUFFIX-windows-x64.zip"
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: windows-msi-${{ needs.metadata.outputs.short_sha }}
+          name: windows-release-${{ needs.metadata.outputs.short_sha }}
           path: release-assets/*
           if-no-files-found: error
           retention-days: 30
-
-  release:
-    name: Publish commit prerelease
-    if: github.event_name == 'push'
-    needs:
-      - metadata
-      - linux-packages
-      - windows-msi
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          sparse-checkout: docs/releases
-      - name: Download packages
-        uses: actions/download-artifact@v5
-        with:
-          path: release-assets
-          merge-multiple: true
-      - name: Create checksums and release notes
-        env:
-          ASSET_SUFFIX: ${{ needs.metadata.outputs.asset_suffix }}
-          RELEASE_TITLE: ${{ needs.metadata.outputs.release_title }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd release-assets
-          sha256sum forgetag-* \
-            > "forgetag-${ASSET_SUFFIX}-SHA256SUMS.txt"
-          cd ..
-          cat > release-notes.md <<EOF
-          Automated development release for **${RELEASE_TITLE}**.
-
-          Built from \`${GITHUB_SHA}\` on \`${GITHUB_REF_NAME}\`.
-
-          Packages:
-          - Linux AppImage
-          - Debian/Ubuntu DEB
-          - Fedora/RHEL RPM
-          - Arch Linux package (pkg.tar.zst)
-          - Windows x64 MSI
-
-          This is an unsigned prerelease generated from a development commit.
-          EOF
-      - name: Create or update commit release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ needs.metadata.outputs.tag }}
-          RELEASE_TITLE: ${{ needs.metadata.outputs.release_title }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release edit "$RELEASE_TAG" \
-              --repo "$GITHUB_REPOSITORY" \
-              --title "$RELEASE_TITLE" \
-              --notes-file release-notes.md \
-              --prerelease
-            gh release upload "$RELEASE_TAG" release-assets/* \
-              --repo "$GITHUB_REPOSITORY" \
-              --clobber
-          else
-            gh release create "$RELEASE_TAG" release-assets/* \
-              --repo "$GITHUB_REPOSITORY" \
-              --target "$GITHUB_SHA" \
-              --title "$RELEASE_TITLE" \
-              --notes-file release-notes.md \
-              --prerelease
-          fi
-      # A version without a release yet is published as the stable release,
-      # with the asset names the in-app updater looks for.
-      - name: Publish stable release for a new version
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.metadata.outputs.version }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          tag="v${VERSION}"
-          notes="docs/releases/${tag}.md"
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "$tag already released"
-            exit 0
-          fi
-          if [[ ! -f "$notes" ]]; then
-            echo "No release notes at $notes, skipping stable release"
-            exit 0
-          fi
-          mkdir -p stable
-          cp release-assets/*-linux-x64.AppImage stable/forgetag.AppImage
-          cp release-assets/*-linux-x64.deb stable/forgetag.deb
-          cp release-assets/*-linux-x64.rpm stable/forgetag.rpm
-          cp release-assets/*-linux-x64.pkg.tar.zst stable/forgetag.pkg.tar.zst
-          cp release-assets/*-windows-x64.msi stable/forgetag.msi
-          (cd stable && sha256sum forgetag.* > SHA256SUMS.txt)
-          gh release create "$tag" stable/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "forgetag $tag" \
-            --notes-file "$notes" \
-            --latest
